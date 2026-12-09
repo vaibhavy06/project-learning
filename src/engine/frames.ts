@@ -7,8 +7,8 @@ export async function loadPortrait(onProgress: (p: number) => void): Promise<voi
     typeof window !== 'undefined' &&
     (window.innerWidth < 820 || Boolean((navigator as { connection?: { saveData?: boolean } }).connection?.saveData))
 
-  const primary = `/assets/dhruvi/${isMobile ? 'dhruvi-mobile.webp' : 'dhruvi-hero.webp'}`
-  const fallback = '/assets/dhruvi/dhruvi-hero.png'
+  const primary = `/assets/dhruvi/${isMobile ? 'dhruvi-mobile.webp' : 'dhruvi-hero.webp'}?v=2`
+  const fallback = '/assets/dhruvi/dhruvi-hero.png?v=2'
 
   onProgress(0.25)
 
