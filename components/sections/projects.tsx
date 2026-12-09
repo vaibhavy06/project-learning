@@ -2,389 +2,72 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { IoArrowForwardOutline, IoCodeSlashOutline } from "react-icons/io5";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { ProjectDetailModal } from "@/components/project-detail";
-import { IPD3DLogo } from "@/components/IPD3DLogo";
-
-interface Project {
-  title: string;
-  category: string;
-  description: string;
-  description2?: string;
-  challenge?: string;
-  technologies: string[];
-  image: string | null;
-  launchUrl: string | null;
-  features?: string[];
-  highlights?: string[];
-}
-
-const projects: Project[] = [
-  {
-    title: "FSK Foil Products",
-    category: "Web & E-Commerce",
-    description:
-      "Digital platform for FSK Foil Products showcasing manufacturing capabilities, product catalog, and client management system.",
-    technologies: ["React", "Firebase", "Tailwind", "Node.js"],
-    image: "/projects/fskfoil.png",
-    launchUrl: "https://fskfoil.com",
-    features: [
-      "Product catalog with detailed specifications",
-      "Client inquiry and quotation system",
-      "Manufacturing capability showcase",
-      "Admin dashboard for content management",
-    ],
-    highlights: ["Firebase Backend", "Client Portal", "Manufacturing"],
-    challenge:
-      "FSK Foil Products needed a digital presence to showcase their manufacturing capabilities. Potential clients had no way to browse products or submit inquiries online efficiently.",
-  },
-  {
-    title: "Ridezo",
-    category: "Web & E-Commerce",
-    description:
-      "Ride-sharing and transportation platform with real-time tracking, fare estimation, and driver management features.",
-    technologies: ["React Native", "Expo", "Firebase", "Google Maps API"],
-    image: "/projects/Ridezo.png",
-    launchUrl: "https://goridezo.com",
-    features: [
-      "Real-time ride tracking with Google Maps",
-      "Fare estimation and dynamic pricing",
-      "Driver onboarding and management",
-      "In-app chat and notifications",
-    ],
-    highlights: ["Real-time Tracking", "Google Maps", "Cross-platform"],
-    challenge:
-      "Urban commuters in India lacked affordable, reliable ride-sharing options. Existing platforms were either too expensive or didn't offer the features needed for daily commutes.",
-  },
-  {
-    title: "Forkup",
-    category: "Web & E-Commerce",
-    description:
-      "Food discovery and ordering platform connecting users with local restaurants, featuring smart recommendations and order tracking.",
-    technologies: ["React Native", "Expo", "Node.js", "MongoDB"],
-    image: "/projects/forkup.png",
-    launchUrl: "https://forkups.vercel.app",
-    features: [
-      "Restaurant discovery with smart search",
-      "Real-time order tracking",
-      "Personalized food recommendations",
-      "Integrated payment and delivery system",
-    ],
-    highlights: ["Food Discovery", "Real-time Tracking", "Smart Recommendations"],
-    challenge:
-      "Food lovers struggled to discover new restaurants and track orders seamlessly. Existing platforms offered fragmented experiences with poor personalization.",
-  },
-  {
-    title: "Lubeck Elevators Ecosystem",
-    category: "Web & E-Commerce",
-    description:
-      "Complete digital ecosystem for Lubeck Elevators including client portals, admin dashboards, and service management systems.",
-    technologies: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind"],
-    image: "/projects/elevators.png",
-    launchUrl: "http://lubeckelevators.com",
-    features: [
-      "Client portal with project tracking",
-      "Admin dashboard with analytics",
-      "Service request and maintenance management",
-      "Inventory and parts management system",
-    ],
-    highlights: ["Enterprise-grade", "Multi-tenant", "Real-time Analytics"],
-    challenge:
-      "Lubeck Elevators operated across multiple sites with disconnected systems for client management, service requests, and inventory. This fragmentation led to inefficiencies and delayed response times.",
-  },
-  {
-    title: "Lubeck Exports Commerce",
-    category: "Web & E-Commerce",
-    description:
-      "Full-featured e-commerce platform for Lubeck Exports with inventory management, order processing, and international shipping integration.",
-    technologies: ["React", "Node.js", "MongoDB", "Stripe"],
-    image: "/projects/HOME DECOR.png",
-    launchUrl: "https://lubeckexports.com",
-    features: [
-      "International product catalog and showcase",
-      "Order processing with Stripe integration",
-      "Inventory and supply chain management",
-      "Multi-currency and shipping calculations",
-    ],
-    highlights: ["Stripe Payments", "Multi-currency", "Global Shipping"],
-    challenge:
-      "Lubeck Exports needed a modern e-commerce presence to showcase their products globally. Their existing manual order processing couldn't scale with growing international demand.",
-  },
-  {
-    title: "Smart Ethnics",
-    category: "Web & E-Commerce",
-    description:
-      "Modern e-commerce platform for ethnic wear with AI-powered recommendations, size prediction, and seamless shopping experience.",
-    technologies: ["Next.js", "TypeScript", "Supabase", "Tailwind"],
-    image: "/projects/smart ethnic.png",
-    launchUrl: null,
-    features: [
-      "AI-powered size prediction and fit recommendations",
-      "Personalized product recommendations",
-      "Virtual try-on integration",
-      "Seamless checkout experience",
-    ],
-    highlights: ["AI Recommendations", "Supabase Backend", "Responsive Design"],
-    challenge:
-      "Online ethnic wear shoppers struggled with sizing uncertainty and generic product recommendations. The lack of personalized guidance led to high return rates and abandoned carts.",
-  },
-  {
-    title: "MiAssured",
-    category: "AI & Healthcare",
-    description:
-      "A comprehensive healthcare platform connecting patients with medical services, featuring appointment scheduling, telemedicine, and health record management.",
-    technologies: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL"],
-    image: "/projects/miassured.png",
-    launchUrl: "https://miassuredalpha.vercel.app/dashboard",
-    features: [
-      "Appointment scheduling with real-time availability",
-      "Telemedicine consultations with video integration",
-      "Patient health record management",
-      "Multi-user role system (patients, doctors, admin)",
-    ],
-    highlights: ["HIPAA Compliant", "Real-time Sync", "Multi-platform"],
-    challenge:
-      "Healthcare providers struggled with fragmented patient management systems. Scheduling, telemedicine, and records were siloed across different platforms, creating friction for both patients and doctors.",
-  },
-  {
-    title: "IPD Now",
-    category: "Mobile Apps",
-    description:
-      "In-patient department management system streamlining hospital admissions, bed management, and patient care coordination with real-time updates.",
-    technologies: ["React Native", "Expo", "Firebase", "Node.js"],
-    image: null,
-    launchUrl: "https://shudveta.com/blogs/introducing-ipd-now",
-    features: [
-      "Real-time bed availability tracking",
-      "Patient admission and discharge management",
-      "Doctor assignment and scheduling",
-      "Digital patient records and history",
-    ],
-    highlights: ["Cross-platform", "Real-time", "Hospital Management"],
-    challenge:
-      "Hospitals lacked a unified system for managing in-patient departments. Bed allocation, admissions, and doctor assignments were handled manually, leading to delays and miscommunication.",
-  },
-  {
-    title: "Zynced AI",
-    category: "AI & Healthcare",
-    description:
-      "AI workspace where multiple specialized agents collaborate to deliver more accurate and thoughtful responses.",
-    description2:
-      "Enhances response quality through collaborative AI reasoning, enabling deeper analysis, reduced hallucinations, and a more human-like problem-solving experience.",
-    technologies: ["AI Agents", "LLMs", "Voice Interface", "Automation Engine", "+1 more"],
-    image: "/projects/zync.png",
-    launchUrl: "https://zynced.chat",
-    features: [
-      "Multi-agent collaborative AI workspace",
-      "Advanced LLM integration for nuanced responses",
-      "Voice interface for natural interaction",
-      "Automation engine for workflow optimization",
-    ],
-    highlights: ["Multi-Agent AI", "Voice Interface", "Collaborative Reasoning"],
-    challenge:
-      "Traditional AI assistants relied on single-model responses, leading to hallucinations and superficial answers. Users needed a collaborative AI system capable of deeper reasoning and more accurate insights.",
-  },
-];
-
-function ProjectCard({
-  project,
-  onDetailsClick,
-}: {
-  project: Project;
-  onDetailsClick: (project: Project) => void;
-}) {
-  const [isHovered, setIsHovered] = useState(false);
-  const [imgError, setImgError] = useState(false);
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: [0.25, 0.1, 0, 1] as const }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className={cn(
-        "group flex flex-col h-full p-6 rounded-2xl",
-        "bg-white border border-zinc-100",
-        "shadow-sm hover:shadow-lg",
-        "transition-all duration-300 cursor-default"
-      )}
-    >
-      {/* IMAGE — hero element at top */}
-      <div className="relative h-[200px] rounded-xl overflow-hidden mb-5 shrink-0">
-        <motion.div
-          animate={{ scale: isHovered ? 1.05 : 1 }}
-          transition={{ duration: 0.6, ease: [0.25, 0.1, 0, 1] }}
-          className="relative w-full h-full"
-        >
-          {project.image && !imgError ? (
-            <Image
-              src={project.image}
-              alt={`${project.title} preview`}
-              fill
-              className="object-cover"
-              onError={() => setImgError(true)}
-              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            />
-          ) : project.title === "IPD Now" ? (
-            <IPD3DLogo />
-          ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-zinc-50">
-              <IoCodeSlashOutline className="w-8 h-8 text-zinc-300" />
-              <span className="text-xs font-medium text-zinc-400">Coming Soon</span>
-            </div>
-          )}
-        </motion.div>
-      </div>
-
-      {/* CATEGORY BADGE */}
-      <span className="inline-block text-[11px] tracking-[0.15em] uppercase font-semibold text-zinc-400 mb-3">
-        {project.category}
-      </span>
-
-      {/* TITLE */}
-      <h3 className="text-xl font-semibold tracking-tight text-zinc-900 mb-3 leading-snug">
-        {project.title}
-      </h3>
-
-      {/* DESCRIPTION — fixed height for alignment */}
-      <div className="min-h-[4.2rem] mb-4">
-        <p className="text-sm text-zinc-500 leading-relaxed line-clamp-3">
-          {project.description}
-        </p>
-        {project.description2 && (
-          <p className="text-sm text-zinc-400 leading-relaxed mt-2 line-clamp-2">
-            {project.description2}
-          </p>
-        )}
-      </div>
-
-      {/* TECH STACK — fixed height for alignment */}
-      <div className="flex flex-wrap gap-1.5 mb-5 min-h-[1.75rem]">
-        {project.technologies.slice(0, 4).map((tech) => (
-          <span
-            key={tech}
-            className={cn(
-              "text-[11px] px-2.5 py-1 rounded-md border transition-colors duration-200",
-              tech === "+1 more"
-                ? "border-zinc-200 text-zinc-400 bg-zinc-50"
-                : "border-zinc-100 text-zinc-500 bg-zinc-50"
-            )}
-          >
-            {tech}
-          </span>
-        ))}
-      </div>
-
-      {/* FOOTER — pushed to bottom via mt-auto */}
-      <div className="flex items-center justify-between mt-auto pt-2 border-t border-zinc-100">
-        <Button
-          variant="ghost"
-          size="sm"
-          className="text-xs text-zinc-500 hover:text-zinc-900 px-0 cursor-pointer"
-          onClick={() => onDetailsClick(project)}
-        >
-          Details
-        </Button>
-        {project.launchUrl ? (
-          <a
-            href={project.launchUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-200 bg-zinc-50 hover:bg-zinc-900 hover:text-white border border-zinc-100"
-          >
-            <IoArrowForwardOutline className="w-4 h-4" />
-          </a>
-        ) : (
-          <div className="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-300">
-            <IoArrowForwardOutline className="w-4 h-4" />
-          </div>
-        )}
-      </div>
-    </motion.div>
-  );
-}
-
-const FILTERS = ["All Projects", "AI & Healthcare", "Web & E-Commerce", "Mobile Apps"] as const;
+import { AnimatePresence, motion } from "framer-motion";
+import { IoArrowForwardOutline, IoCloseOutline, IoLogoGithub } from "react-icons/io5";
+import { filters, projects, type Project } from "@/data/portfolio";
+import { Reveal } from "@/components/Reveal";
 
 export function Projects() {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [activeFilter, setActiveFilter] = useState<string>("All Projects");
-
-  const filteredProjects =
-    activeFilter === "All Projects"
-      ? projects
-      : projects.filter((p) => p.category === activeFilter);
+  const [filter, setFilter] = useState<(typeof filters)[number]>("All Projects");
+  const [selected, setSelected] = useState<Project | null>(null);
+  const list = filter === "All Projects" ? projects : projects.filter((p) => p.categories.includes(filter));
 
   return (
-    <section id="projects" className="py-20 bg-[#f7f7f7]">
-      <div className="max-w-[1280px] mx-auto px-6">
-        {/* SECTION HEADER — single horizontal row */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mb-12"
-        >
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            {/* Left — text */}
-            <div>
-              <span className="block text-[13px] tracking-[0.25em] uppercase font-semibold text-zinc-400">
-                Work
-              </span>
-              <h2 className="mt-3 text-4xl sm:text-5xl font-semibold tracking-tight text-zinc-900 leading-tight">
-                Selected Projects
-              </h2>
-              <p className="mt-2 max-w-xl text-base text-zinc-500 leading-relaxed">
-                AI, web, and mobile solutions built for real-world impact.
-              </p>
-            </div>
-
-            {/* Right — filter buttons */}
-            <div className="flex gap-2.5 flex-wrap shrink-0">
-              {FILTERS.map((filter) => (
-                <button
-                  key={filter}
-                  onClick={() => setActiveFilter(filter)}
-                  className={`h-10 px-4 rounded-lg text-sm font-medium whitespace-nowrap transition-all duration-200 ${
-                    activeFilter === filter
-                      ? "bg-zinc-900 text-white"
-                      : "border border-zinc-200 text-zinc-500 hover:border-zinc-300 hover:text-zinc-700"
-                  }`}
-                >
-                  {filter}
-                </button>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-
-        {/* PROJECT GRID */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredProjects.length > 0 ? (
-            filteredProjects.map((project) => (
-              <ProjectCard
-                key={project.title}
-                project={project}
-                onDetailsClick={setSelectedProject}
-              />
-            ))
-          ) : (
-            <div className="col-span-full text-center py-16 text-zinc-400">
-              <p className="text-sm">No projects in this category yet.</p>
-            </div>
-          )}
+    <section id="projects" className="section-pad bg-ivory">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
+        <div className="mb-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <div><Reveal><p className="section-label mono">04 / Selected work</p></Reveal><Reveal delay={.08}><h2 className="section-title mt-5 text-[clamp(3rem,8vw,7rem)]">Selected<br /><span className="italic text-cherry">work.</span></h2></Reveal><Reveal delay={.12}><p className="mt-5 max-w-lg text-ink/60">A collection of ideas, experiments and products brought to life through code.</p></Reveal></div>
+          <Reveal delay={.15}><div className="flex flex-wrap gap-2">{filters.map((f) => <button key={f} onClick={() => setFilter(f)} className={`rounded-full border px-4 py-2 text-[11px] font-bold uppercase tracking-[.12em] transition ${filter === f ? "border-cherry bg-cherry text-white" : "border-line bg-white/60 text-ink/60 hover:border-cherry/50 hover:text-cherry"}`}>{f}</button>)}</div></Reveal>
         </div>
+        <motion.div layout className="grid gap-6 md:grid-cols-2">
+          <AnimatePresence mode="popLayout">
+            {list.map((p) => (
+              <motion.div
+                layout
+                key={p.id}
+                role="button"
+                aria-label={`Open ${p.title} details`}
+                tabIndex={0}
+                onClick={() => setSelected(p)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelected(p);
+                  }
+                }}
+                className={`project-card card group relative cursor-pointer overflow-hidden text-left ${p.featured ? "md:col-span-2" : ""}`}
+              >
+                <div className={`relative overflow-hidden ${p.featured ? "h-[430px] md:h-[560px]" : "h-[320px]"}`}>
+                  <Image src={p.image} alt={`${p.title} project preview`} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-top" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
+                  <div className="absolute left-5 top-5 flex gap-2"><span className="rounded-full bg-white/85 px-3 py-1 text-[10px] font-bold uppercase tracking-[.14em] text-ink backdrop-blur">{p.category}</span><span className="rounded-full bg-cherry px-3 py-1 font-mono text-[10px] text-white">{p.index}</span></div>
+                  <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 text-white">
+                    <div><h3 className="display text-4xl md:text-5xl">{p.title}</h3><p className="mt-2 max-w-xl text-sm text-white/70">{p.description}</p></div>
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-ink transition group-hover:bg-cherry group-hover:text-white"><IoArrowForwardOutline className="text-xl" /></span>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
-
-      {/* Project Detail Modal */}
-      <ProjectDetailModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
+      <AnimatePresence>
+        {selected && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[110] grid place-items-center bg-ink/60 p-4 backdrop-blur-md" onClick={() => setSelected(null)}>
+            <motion.article initial={{ y: 40, scale: .96, opacity: 0 }} animate={{ y: 0, scale: 1, opacity: 1 }} exit={{ y: 30, scale: .97, opacity: 0 }} onClick={(e) => e.stopPropagation()} className="max-h-[88vh] w-full max-w-4xl overflow-y-auto rounded-[2rem] bg-ivory p-6 shadow-2xl md:p-10">
+              <div className="flex items-start justify-between gap-4"><div><p className="mono text-cherry">{selected.index} / {selected.category}</p><h3 className="display mt-3 text-5xl md:text-6xl">{selected.title}</h3></div><button onClick={() => setSelected(null)} className="grid h-11 w-11 place-items-center rounded-full border border-line bg-white" aria-label="Close project"><IoCloseOutline className="text-xl" /></button></div>
+              <div className="relative mt-7 h-64 overflow-hidden rounded-3xl md:h-96"><Image src={selected.image} alt={`${selected.title} detailed preview`} fill className="object-cover object-top" /></div>
+              <p className="mt-7 max-w-3xl text-lg leading-8 text-ink/70">{selected.longDescription}</p>
+              <div className="mt-7 flex flex-wrap gap-2">{selected.technologies.map((t) => <span key={t} className="rounded-full border border-line bg-white px-3 py-1 text-xs font-bold">{t}</span>)}</div>
+              <div className="mt-8 flex flex-wrap gap-3">
+                {selected.live && <a href={selected.live} target="_blank" rel="noreferrer" className="btn btn-red">{selected.liveLabel ?? "Live project"} <IoArrowForwardOutline /></a>}
+                {selected.github && <a href={selected.github} target="_blank" rel="noreferrer" className="btn btn-ghost"><IoLogoGithub /> GitHub</a>}
+                {!selected.live && !selected.github && <span className="pill">Repository / deployment not publicly listed</span>}
+              </div>
+            </motion.article>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

@@ -5,6 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 interface ContactFormData {
   name: string;
   email: string;
+  subject?: string;
   message: string;
 }
 
@@ -63,6 +64,9 @@ function validateForm(data: ContactFormData): string | null {
   if (!validateEmail(data.email)) {
     return "Please provide a valid email address.";
   }
+  if (data.subject && sanitize(data.subject).length > 200) {
+    return "Subject must be under 200 characters.";
+  }
   if (!data.message || sanitize(data.message).length === 0) {
     return "Message is required.";
   }
@@ -88,7 +92,7 @@ async function submitToAirtable(data: ContactFormData): Promise<{ success: boole
     fields: {
       Name: sanitize(data.name),
       Email: sanitize(data.email),
-      Message: sanitize(data.message),
+      Message: data.subject ? `Subject: ${sanitize(data.subject)}\n\n${sanitize(data.message)}` : sanitize(data.message),
     },
   };
 

@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dhruvi Mittal Portfolio
 
-## Getting Started
+A cinematic, editorial Next.js portfolio for Dhruvi Mittal — full-stack developer, AI engineer and Co-Founder of Shudveta IT Solutions.
 
-First, run the development server:
+## Stack
+
+- Next.js App Router + React + TypeScript
+- Tailwind CSS v4
+- Framer Motion
+- React Icons + Sonner
+- OpenNext Cloudflare deployment configuration
+
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Contact form
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The contact form posts to `/api/contact`, validates the payload, rate-limits requests and stores submissions in Airtable.
 
-## Learn More
+Create `.env` from `.env.example`:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+AIRTABLE_TOKEN=pat_your_token_here
+AIRTABLE_BASE_ID=app_your_base_id_here
+AIRTABLE_TABLE_NAME=Contacts
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+For Cloudflare/OpenNext deployments, configure the same variables as Worker secrets/vars in the Cloudflare environment.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Useful commands
 
-## Deploy on Vercel
+```bash
+npm run lint
+npm run build
+npm run preview
+npm run deploy
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`npm run preview` builds the OpenNext Cloudflare worker and runs the Wrangler preview. `npm run deploy` builds and deploys it.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Content source
+
+Portfolio content is centralized in `data/portfolio.ts`. Resume content remains in `data/resume-data.ts`. Project imagery is optimized under `public/images/`.
+# project-learning
